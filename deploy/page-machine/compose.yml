@@ -10,6 +10,7 @@ services:
     environment:
       PAGE_HOST: ${PAGE_HOST:?the page address under nexlink.ph}
       PLAY_HOST: ${PLAY_HOST:-play.retro-museum.net}
+      CADDY_OPTIONS: ${CADDY_OPTIONS:-}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
