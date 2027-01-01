@@ -7,6 +7,8 @@ import {createZX80Runtime} from '@manaty/game-zx80/engine';
 import {createCatalogSync} from './catalog.js';
 import {taraRoutes} from '@manaty/game-quizz/tara-transfer';
 import {trainingSite} from '@manaty/game-chess/solo';
+import {accounts,fileStore} from '@manaty/game-chess/solo/account';
+import {bucketStore} from './chess-accounts.js';
 const games=['tanks','uno','kart','monopoly','werewolf','zx80','quizz','marbble','sketch','chess','poker','tongits'];
 const zxRoot=resolve(dirname(fileURLToPath(import.meta.resolve('@manaty/game-zx80/package'))),'..');
 const rom=await readFile(resolve(zxRoot,'.local/roms/zx80.rom'));
@@ -22,7 +24,9 @@ if(process.env.ROOM_BUCKET){const bucket=new Storage().bucket(process.env.ROOM_B
 let catalog,app;
 const handleTara=taraRoutes({getHost:()=>app,base:definitions.find(d=>d.pack.manifest.id==='quizz').pack});
 const chessTraining=await trainingSite();
-app=await createGameHost({requestHandler:async(req,res)=>await chessTraining(req,res)||handleTara(req,res),definitions,store,publicOrigin:process.env.PUBLIC_ORIGIN,allowedOrigins:(process.env.ALLOWED_ORIGINS||'').split(',').filter(Boolean),refreshGames:()=>catalog?.refresh(),maxRooms:Number(process.env.MAX_ROOMS)||32,playerCapacity:Number(process.env.QUIZ_PLAYER_CAPACITY)||128});
+// Off until NEXLINK_CLIENT_ID is set.
+const chessAccounts=accounts({clientId:process.env.NEXLINK_CLIENT_ID,origin:process.env.PUBLIC_ORIGIN,web:process.env.NEXLINK_WEB,api:process.env.NEXLINK_API,store:process.env.ROOM_BUCKET?bucketStore(new Storage().bucket(process.env.ROOM_BUCKET)):fileStore(resolve(process.env.DATA_DIR||'.local/rooms','..'))});
+app=await createGameHost({requestHandler:async(req,res)=>await chessAccounts(req,res)||await chessTraining(req,res)||handleTara(req,res),definitions,store,publicOrigin:process.env.PUBLIC_ORIGIN,allowedOrigins:(process.env.ALLOWED_ORIGINS||'').split(',').filter(Boolean),refreshGames:()=>catalog?.refresh(),maxRooms:Number(process.env.MAX_ROOMS)||32,playerCapacity:Number(process.env.QUIZ_PLAYER_CAPACITY)||128});
 if(process.env.CATALOG_ORIGIN)catalog=createCatalogSync({origin:process.env.CATALOG_ORIGIN,host:app,protectedIds:definitions.map(d=>d.pack.manifest.id)});
 await catalog?.refresh();const catalogTimer=setInterval(()=>catalog?.refresh(),60000);
 app.server.listen(Number(process.env.PORT)||8080,'0.0.0.0',()=>console.log('Manaty Play ready: '+games.join(', ')));
