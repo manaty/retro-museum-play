@@ -1,0 +1,52 @@
+# The front door and the games on the Retro Museum page's machine.
+# The page's own node is a separate project (nexlink: infra/page-server, attached profile).
+name: retro-museum
+services:
+  front:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    mem_limit: 96m
+    environment:
+      PAGE_HOST: ${PAGE_HOST:?the page address under nexlink.ph}
+      PLAY_HOST: ${PLAY_HOST:-play.retro-museum.net}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      games: {}
+      nexlink-front:
+        ipv4_address: 172.30.79.2
+  games:
+    image: ${GAMES_IMAGE:?pinned by digest}
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    cpus: 1
+    stop_grace_period: 30s
+    environment:
+      DATA_DIR: /data/rooms
+      PUBLIC_ORIGIN: https://${PLAY_HOST:-play.retro-museum.net}
+      MAX_ROOMS: "32"
+      CATALOG_ORIGIN: ${CATALOG_ORIGIN:-}
+      NEXLINK_CLIENT_ID: ${NEXLINK_CLIENT_ID:-}
+    volumes: ["games-data:/data"]
+    networks: [games]
+networks:
+  games: {}
+  # Joined by the page's node, which expects these exact values.
+  nexlink-front:
+    name: nexlink-front
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.name: nx-front
+    ipam:
+      config: [{subnet: 172.30.79.0/29}]
+volumes:
+  games-data: {}
+  caddy-data: {}
+  caddy-config: {}

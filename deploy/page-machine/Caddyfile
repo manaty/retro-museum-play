@@ -1,0 +1,9 @@
+# The games keep their headers and their root path: they do not go through the
+# page's node, which removes Authorization and Cookie from the services it serves.
+{$PLAY_HOST} {
+	reverse_proxy games:8080
+}
+
+{$PAGE_HOST} {
+	reverse_proxy nexlink-node-caddy:80
+}
