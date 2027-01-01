@@ -31,7 +31,8 @@ services:
     environment:
       DATA_DIR: /data/rooms
       PUBLIC_ORIGIN: https://${PLAY_HOST:-play.retro-museum.net}
-      MAX_ROOMS: "32"
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      MAX_ROOMS: ${MAX_ROOMS:-32}
       CATALOG_ORIGIN: ${CATALOG_ORIGIN:-}
       NEXLINK_CLIENT_ID: ${NEXLINK_CLIENT_ID:-}
     volumes: ["games-data:/data"]
