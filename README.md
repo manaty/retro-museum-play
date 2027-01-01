@@ -5,10 +5,13 @@ Default public room host for independently versioned Manaty game repositories, i
 ```sh
 npm ci
 npm run build:zx80
+npm run build:chess
 npm start
 ```
 
 Open `http://localhost:8080` or `/g/tanks`, `/g/uno`, `/g/kart`, `/g/monopoly`, `/g/werewolf-village`, `/g/zx80`. Each game page creates a room in one click. Invite phones by QR or link; no museum admin account is required.
+
+`/chess/` serves the chess training site from `@manaty/game-chess`. Its games between friends are ordinary rooms on this host.
 
 The catalog separates **Play solo** (one-player games and games with robot opponents)
 from **Play together**, with mode filters and title/description search. Solo opens

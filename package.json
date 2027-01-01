@@ -1,20 +1,21 @@
 {
   "name": "@manaty/retro-museum-play",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node server.js",
     "dev": "node scripts/dev.mjs",
     "build:zx80": "node scripts/build-zx80.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "build:chess": "node scripts/build-chess.js"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
     "@google-cloud/storage": "8.0.1",
-    "@manaty/game-chess": "https://github.com/manaty/game-chess/archive/521d26245e1bdac88ba19ea47f48568f4e1bdef0.tar.gz",
+    "@manaty/game-chess": "https://github.com/manaty/game-chess/archive/e70e5f3fb74c0c253ee48f62746872182a2af138.tar.gz",
     "@manaty/game-kart": "https://github.com/manaty/game-kart/archive/ad86bb425320879b54e620f7e9bc7a4334b970fc.tar.gz",
     "@manaty/game-marbble": "https://github.com/manaty/game-marbble/archive/0caf757d3306b36aa1d844e2f4b141104f50a27f.tar.gz",
     "@manaty/game-monopoly": "https://github.com/manaty/game-monopoly/archive/6bf6d055db357482916b667bff723670e4aac183.tar.gz",
@@ -27,6 +28,7 @@
     "@manaty/game-werewolf": "https://github.com/manaty/game-werewolf/archive/99aa7d21000b6de269b44a28f5420b47e9d3dad0.tar.gz",
     "@manaty/game-zx80": "https://github.com/manaty/game-zx80/archive/d22ed4edf98c3f7d99a2232f10b76fcb594b4a79.tar.gz",
     "@manaty/retro-museum-sdk": "https://github.com/manaty/retro-museum-sdk/archive/ecb903540f10a1d54cc40ff8c7bd84a118364abe.tar.gz",
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "stockfish": "19.0.2"
   }
 }
