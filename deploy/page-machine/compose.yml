@@ -27,13 +27,14 @@ services:
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     mem_limit: 1g
-    cpus: 1
+    cpus: 2
     stop_grace_period: 30s
     environment:
       DATA_DIR: /data/rooms
       PUBLIC_ORIGIN: https://${PLAY_HOST:-play.retro-museum.net}
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
-      MAX_ROOMS: ${MAX_ROOMS:-32}
+      # Measured on an e2-small: 20 rooms stay playable, 30 slow down and pause.
+      MAX_ROOMS: ${MAX_ROOMS:-20}
       CATALOG_ORIGIN: ${CATALOG_ORIGIN:-}
       NEXLINK_CLIENT_ID: ${NEXLINK_CLIENT_ID:-}
     volumes: ["games-data:/data"]
