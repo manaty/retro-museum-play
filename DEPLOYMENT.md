@@ -10,7 +10,7 @@ Google-managed certificates are attached through Cloud Run domain mappings. Gand
 
 ## Release
 
-Update the immutable SDK/game dependency commits, run `npm ci --ignore-scripts` and `npm run build:zx80`, and exercise display/controller flows before deploying. Publish matching source commits and refresh the collection's version/hash metadata.
+Update the immutable SDK/game dependency commits, run `npm ci --ignore-scripts` `npm run build:zx80` and `npm run build:chess`, and exercise display/controller flows before deploying. Publish matching source commits and refresh the collection's version/hash metadata.
 
 ```sh
 gcloud builds submit . --project nexlink-a61b6 \
