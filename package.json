@@ -1,6 +1,6 @@
 {
   "name": "@manaty/retro-museum-play",
-  "version": "1.13.1",
+  "version": "1.14.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@google-cloud/storage": "8.0.1",
-    "@manaty/game-chess": "https://github.com/manaty/game-chess/archive/66f26273ae43408eb31f0d46971adfa0d8100dbc.tar.gz",
+    "@manaty/game-chess": "https://github.com/manaty/game-chess/archive/c65b435c170b96869f6167b0c02d6da1609d016f.tar.gz",
     "@manaty/game-kart": "https://github.com/manaty/game-kart/archive/ad86bb425320879b54e620f7e9bc7a4334b970fc.tar.gz",
     "@manaty/game-marbble": "https://github.com/manaty/game-marbble/archive/0caf757d3306b36aa1d844e2f4b141104f50a27f.tar.gz",
     "@manaty/game-monopoly": "https://github.com/manaty/game-monopoly/archive/6bf6d055db357482916b667bff723670e4aac183.tar.gz",
